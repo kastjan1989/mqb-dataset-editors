@@ -40,8 +40,8 @@ header.top{background:var(--panel);border-bottom:1px solid var(--line)}
 
 main{flex:1;padding:28px 0 8px}
 .lead{margin:0 0 20px;color:var(--muted);max-width:68ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;list-style:none;padding:0;margin:0}
-.card{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:16px;list-style:none;padding:0;margin:0}
+.card{overflow-wrap:anywhere;display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
 .card:hover{border-color:var(--amber);box-shadow:0 6px 18px rgba(24,37,46,.08);transform:translateY(-1px)}
 .card .head{display:flex;align-items:center;gap:14px}
 .ico{flex:none;width:48px;height:48px;border-radius:12px;background:var(--amber-soft);color:#8A5A00;display:grid;place-items:center}
@@ -85,31 +85,33 @@ footer .wrap{padding:16px 0;display:flex;flex-wrap:wrap;gap:6px 24px;justify-con
   <div class="wrap bar">
     <a class="brand" href="./" aria-label="MQB · редакторы параметрии">
       <span class="lamp" aria-hidden="true"></span>
-      <h1><span data-ru="Редакторы параметрии" data-en="Parametrization editors">Редакторы параметрии</span><small>MQB</small></h1>
+      <h1><span data-ru="Редакторы параметрии" data-en="Parametrization editors" data-de="Parametereditoren" data-bg="Редактори на параметри">Редакторы параметрии</span><small>MQB</small></h1>
     </a>
     <div class="tools">
       <label class="search">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 4 4"/></svg>
-        <input id="q" type="search" autocomplete="off" data-ph-ru="Поиск редактора…" data-ph-en="Search editors…" placeholder="Поиск редактора…" aria-label="Поиск">
+        <input id="q" type="search" autocomplete="off" data-ph-de="Editor suchen…" data-ph-bg="Търсене на редактор…" data-ph-ru="Поиск редактора…" data-ph-en="Search editors…" placeholder="Поиск редактора…" aria-label="Поиск">
       </label>
       <div class="seg" role="group" aria-label="Вид">
-        <button type="button" id="vGrid" aria-pressed="true" data-ru="Плитки" data-en="Grid">Плитки</button>
-        <button type="button" id="vList" aria-pressed="false" data-ru="Список" data-en="List">Список</button>
+        <button type="button" id="vGrid" aria-pressed="true" data-ru="Плитки" data-en="Grid" data-de="Kacheln" data-bg="Плочки">Плитки</button>
+        <button type="button" id="vList" aria-pressed="false" data-ru="Список" data-en="List" data-de="Liste" data-bg="Списък">Список</button>
       </div>
       <div class="seg" role="group" aria-label="Язык / Language">
-        <button type="button" id="lRu" aria-pressed="true">RU</button>
-        <button type="button" id="lEn" aria-pressed="false">EN</button>
+        <button type="button" id="lDe" data-lang="de" lang="de" title="Deutsch">DE</button>
+        <button type="button" id="lBg" data-lang="bg" lang="bg" title="Български">BG</button>
+        <button type="button" id="lRu" data-lang="ru" lang="ru" title="Русский" aria-pressed="true">RU</button>
+        <button type="button" id="lEn" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
       </div>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <p class="lead" data-ru="Выберите редактор. Всё работает прямо в браузере: свою параметрию вы открываете с компьютера, на сервер ничего не загружается." data-en="Pick an editor. Everything runs in your browser: you open your own dataset from disk and nothing is uploaded to a server.">Выберите редактор. Всё работает прямо в браузере: свою параметрию вы открываете с компьютера, на сервер ничего не загружается.</p>
+  <p class="lead" data-ru="Выберите редактор. Всё работает прямо в браузере: свою параметрию вы открываете с компьютера, на сервер ничего не загружается." data-en="Pick an editor. Everything runs in your browser: you open your own dataset from disk and nothing is uploaded to a server." data-de="Wähle einen Editor. Deine Dateien werden direkt im Browser verarbeitet und bleiben auf deinem Gerät." data-bg="Избери редактор. Файловете се обработват в браузъра и остават на устройството ти.">Выберите редактор. Всё работает прямо в браузере: свою параметрию вы открываете с компьютера, на сервер ничего не загружается.</p>
 
   <ul class="grid" id="cards">
     <li>
-      <a class="card" href="dcc/" data-base="dcc/" data-search="dcc 14 5q0907376 0x4000 подвеска adaptive chassis suspension симулятор">
+      <a class="card" href="dcc/" data-base="dcc/" data-search="dcc 14 5q0907376 0x4000 подвеска adaptive chassis suspension симулятор Federung Dämpfung Fahrwerk окачване амортисьори">
         <div class="head">
           <span class="ico" aria-hidden="true">
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v5M16 24v5"/><rect x="12.5" y="8" width="7" height="7" rx="1.5"/><path d="M16 15v3"/><path d="M11 18l10 1.6-10 1.6 10 1.6"/></svg>
@@ -117,10 +119,10 @@ footer .wrap{padding:16px 0;display:flex;flex-wrap:wrap;gap:6px 24px;justify-con
           <div><h2>DCC 14</h2><p class="meta">5Q0907376 · B / 0121, C / 0130 · 0x4000</p></div>
         </div>
         <div class="body">
-          <p class="desc" data-ru="Адаптивная подвеска DCC: параметры, кривые и карты, сравнение датасетов, симулятор подвески." data-en="Adaptive chassis control DCC: parameters, curves and maps, dataset comparison, suspension simulator.">Адаптивная подвеска DCC: параметры, кривые и карты, сравнение датасетов, симулятор подвески.</p>
+          <p class="desc" data-ru="Адаптивная подвеска DCC: параметры, кривые и карты, сравнение датасетов, симулятор подвески." data-en="Adaptive chassis control DCC: parameters, curves and maps, dataset comparison, suspension simulator." data-de="Adaptive Fahrwerksregelung DCC mit Parametern, Kennlinien und Kennfeldern. Datensätze vergleichen und das Fahrwerk simulieren." data-bg="Адаптивно управление на окачването DCC с параметри, криви и карти. Сравнявай набори от данни и симулирай работата на окачването.">Адаптивная подвеска DCC: параметры, кривые и карты, сравнение датасетов, симулятор подвески.</p>
           <div class="chips"><span class="chip">XML</span><span class="chip">ZIP</span><span class="chip">SVM</span></div>
         </div>
-        <span class="go"><span data-ru="Открыть редактор" data-en="Open editor">Открыть редактор</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+        <span class="go"><span data-ru="Открыть редактор" data-en="Open editor" data-de="Editor öffnen" data-bg="Отвори редактора">Открыть редактор</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
       
         <small class="upd" data-upd="dcc"></small>
       </a>
@@ -131,13 +133,13 @@ footer .wrap{padding:16px 0;display:flex;flex-wrap:wrap;gap:6px 24px;justify-con
           <span class="ico" aria-hidden="true">
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-4 0-7 4-7 9s3 9 7 9c2 0 3-1 3-2V9c0-1-1-2-3-2z"/><path d="M20 10h7M20 16h7M20 22h7"/></svg>
           </span>
-          <div><h2>FCM 4B</h2><p class="meta" data-ru="3Q0907338E/G · ПО 0367 · 0xA00" data-en="3Q0907338E/G · SW 0367 · 0xA00">3Q0907338E/G · ПО 0367 · 0xA00</p></div>
+          <div><h2>FCM 4B</h2><p class="meta" data-ru="3Q0907338E/G · ПО 0367 · 0xA00" data-en="3Q0907338E/G · SW 0367 · 0xA00" data-de="3Q0907338E/G · SW 0367 · 0xA00" data-bg="3Q0907338E/G · софтуер 0367 · 0xA00">3Q0907338E/G · ПО 0367 · 0xA00</p></div>
         </div>
         <div class="body">
-          <p class="desc" data-ru="Параметры света по данным камеры: дальний свет, объекты камеры, подсказки по связанным полям." data-en="Light parameters driven by the camera: high beam, camera objects, hints for linked fields.">Параметры света по данным камеры: дальний свет, объекты камеры, подсказки по связанным полям.</p>
+          <p class="desc" data-ru="Параметры света по данным камеры: дальний свет, объекты камеры, подсказки по связанным полям." data-en="Light parameters driven by the camera: high beam, camera objects, hints for linked fields." data-de="Kameragesteuerte Beleuchtung mit Fernlicht, erkannten Objekten und Hinweisen zu verknüpften Feldern." data-bg="Управление на светлините по данни от камерата, включително дълги светлини, разпознати обекти и пояснения за свързаните полета.">Параметры света по данным камеры: дальний свет, объекты камеры, подсказки по связанным полям.</p>
           <div class="chips"><span class="chip">XML</span><span class="chip">ZIP</span></div>
         </div>
-        <span class="go"><span data-ru="Открыть редактор" data-en="Open editor">Открыть редактор</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+        <span class="go"><span data-ru="Открыть редактор" data-en="Open editor" data-de="Editor öffnen" data-bg="Отвори редактора">Открыть редактор</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
       
         <small class="upd" data-upd="4b"></small>
       </a>
@@ -148,34 +150,34 @@ footer .wrap{padding:16px 0;display:flex;flex-wrap:wrap;gap:6px 24px;justify-con
           <span class="ico" aria-hidden="true">
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8c-3 0-5 3-5 7s2 7 5 7c1.5 0 2.5-.8 2.5-2V10c0-1.2-1-2-2.5-2z"/><path d="M18 12l8-2M18 15h8M18 18l8 2"/><path d="M22 25l3 3 3-3"/></svg>
           </span>
-          <div><h2>AFS 55</h2><p class="meta" data-ru="7P6907357 и родственные · 55" data-en="7P6907357 and related · 55">7P6907357 и родственные · 55</p></div>
+          <div><h2>AFS 55</h2><p class="meta" data-ru="7P6907357 и родственные · 55" data-en="7P6907357 and related · 55" data-de="7P6907357 und verwandte Modelle · 55" data-bg="7P6907357 и сродни модели · 55">7P6907357 и родственные · 55</p></div>
         </div>
         <div class="body">
-          <p class="desc" data-ru="Корректор фар / AFS: параметры, сравнение датасетов, сборка XML." data-en="Headlight leveling / AFS: parameters, dataset comparison, XML export.">Корректор фар / AFS: параметры, сравнение датасетов, сборка XML.</p>
+          <p class="desc" data-ru="Корректор фар / AFS: параметры, сравнение датасетов, сборка XML." data-en="Headlight leveling / AFS: parameters, dataset comparison, XML export." data-de="Leuchtweitenregelung und AFS. Parameter bearbeiten, Datensätze vergleichen und XML exportieren." data-bg="Регулиране на височината на фаровете и AFS. Редактирай параметри, сравнявай набори от данни и експортирай XML.">Корректор фар / AFS: параметры, сравнение датасетов, сборка XML.</p>
           <div class="chips"><span class="chip">XML</span><span class="chip">ZIP</span></div>
         </div>
-        <span class="go"><span data-ru="Открыть редактор" data-en="Open editor">Открыть редактор</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+        <span class="go"><span data-ru="Открыть редактор" data-en="Open editor" data-de="Editor öffnen" data-bg="Отвори редактора">Открыть редактор</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
         <small class="upd" data-upd="55"></small>
       </a>
     </li>
   </ul>
-  <p class="empty" id="empty" data-ru="Ничего не найдено." data-en="Nothing found.">Ничего не найдено.</p>
+  <p class="empty" id="empty" data-ru="Ничего не найдено." data-en="Nothing found." data-de="Keine Treffer." data-bg="Няма резултати.">Ничего не найдено.</p>
 
   <section class="notes" aria-label="Примечания">
     <div class="note warn">
-      <b data-ru="Предупреждение" data-en="Warning">Предупреждение</b>
-      <span data-ru="Изменение параметрии влияет на работу автомобиля. Все правки вы делаете на свой риск: проверяйте результат и сохраняйте исходный датасет перед записью в блок." data-en="Changing a dataset affects how the vehicle behaves. You edit at your own risk: review the result and keep the original dataset before writing it to the control unit.">Изменение параметрии влияет на работу автомобиля. Все правки вы делаете на свой риск: проверяйте результат и сохраняйте исходный датасет перед записью в блок.</span>
+      <b data-ru="Предупреждение" data-en="Warning" data-de="Warnung" data-bg="Предупреждение">Предупреждение</b>
+      <span data-ru="Изменение параметрии влияет на работу автомобиля. Все правки вы делаете на свой риск: проверяйте результат и сохраняйте исходный датасет перед записью в блок." data-en="Changing a dataset affects how the vehicle behaves. You edit at your own risk: review the result and keep the original dataset before writing it to the control unit." data-de="Änderungen an der Parametrierung beeinflussen das Fahrverhalten. Du handelst auf eigenes Risiko. Prüfe das Ergebnis und sichere den ursprünglichen Datensatz, bevor du die Daten ins Steuergerät schreibst." data-bg="Промените в параметрите влияят на поведението на автомобила. Правиш ги на собствен риск. Провери резултата и запази оригиналния набор от данни, преди да запишеш промените в управляващия блок.">Изменение параметрии влияет на работу автомобиля. Все правки вы делаете на свой риск: проверяйте результат и сохраняйте исходный датасет перед записью в блок.</span>
     </div>
     <div class="note">
-      <b data-ru="Данные" data-en="Data">Данные</b>
-      <span data-ru="Датасеты на сайте не хранятся. Откройте свой XML или ZIP кнопкой «Открыть параметрию…» внутри редактора; исходный файл не перезаписывается, результат собирается новым XML." data-en="No datasets are hosted on this site. Open your own XML or ZIP with the “Open parametrization…” button inside the editor; the source file is never overwritten and the result is built as a new XML.">Датасеты на сайте не хранятся. Откройте свой XML или ZIP кнопкой «Открыть параметрию…» внутри редактора; исходный файл не перезаписывается, результат собирается новым XML.</span>
+      <b data-ru="Данные" data-en="Data" data-de="Daten" data-bg="Данни">Данные</b>
+      <span data-ru="Датасеты на сайте не хранятся. Откройте свой XML или ZIP кнопкой «Открыть параметрию…» внутри редактора; исходный файл не перезаписывается, результат собирается новым XML." data-en="No datasets are hosted on this site. Open your own XML or ZIP with the “Open parametrization…” button inside the editor; the source file is never overwritten and the result is built as a new XML." data-de="Die Website stellt keine Datensätze bereit. Öffne deine XML- oder ZIP-Datei im Editor. Beim Export entsteht eine neue XML-Datei. Das Original bleibt unverändert." data-bg="Сайтът не предоставя набори от данни. Отвори своя XML или ZIP файл в редактора. При експортиране се създава нов XML файл. Оригиналът остава непроменен.">Датасеты на сайте не хранятся. Откройте свой XML или ZIP кнопкой «Открыть параметрию…» внутри редактора; исходный файл не перезаписывается, результат собирается новым XML.</span>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span data-ru="Редакторы работают в браузере, без сервера." data-en="Editors run in the browser, no server involved.">Редакторы работают в браузере, без сервера.</span>
+    <span data-ru="Редакторы работают в браузере, без сервера." data-en="Editors run in the browser, no server involved." data-de="Die Editoren laufen lokal im Browser." data-bg="Редакторите работят локално в браузъра.">Редакторы работают в браузере, без сервера.</span>
     <span>DCC&nbsp;14 · FCM&nbsp;4B · AFS&nbsp;55</span>
   </div>
 </footer>
@@ -188,21 +190,35 @@ footer .wrap{padding:16px 0;display:flex;flex-wrap:wrap;gap:6px 24px;justify-con
   function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 
+  var labels={
+    de:['Ansicht','Sprache','Hinweise','Aktualisiert am ','Editor öffnen (EN)'],
+    bg:['Изглед','Език','Бележки','Обновено на ','Отвори редактора (EN)'],
+    en:['View','Language','Notes','Updated ','Open editor'],
+    ru:['Вид','Язык','Примечания','Обновлено ','Открыть редактор']
+  };
   function setLang(l){
-    lang=l==='en'?'en':'ru'; put('mqb_home_lang',lang);
+    lang=Object.hasOwn(labels,l)?l:'de'; put('mqb_home_lang',lang);
     document.documentElement.lang=lang;
     $$('[data-ru]').forEach(function(n){n.textContent=n.getAttribute('data-'+lang)});
     q.placeholder=q.getAttribute('data-ph-'+lang);
-    $('#lRu').setAttribute('aria-pressed',lang==='ru'); $('#lEn').setAttribute('aria-pressed',lang==='en');
-    document.title=lang==='en'?'MQB · parametrization editors':'MQB · редакторы параметрии';
-    // Передаём язык в редактор: оба понимают #lang=ru|en.
-    $$('a.card').forEach(function(a){a.href=a.getAttribute('data-base')+'#lang='+lang});
+    document.title='MQB · '+$('h1 span').textContent;
+    $('.brand').setAttribute('aria-label',document.title);
+    q.setAttribute('aria-label',q.placeholder);
+    $$('.seg').forEach(function(n,i){n.setAttribute('aria-label',labels[lang][i])});
+    $('.notes').setAttribute('aria-label',labels[lang][2]);
+    $$('[data-lang]').forEach(function(n){n.setAttribute('aria-pressed',n.dataset.lang===lang)});
+    $$('a.card').forEach(function(a){
+      var target=a.dataset.base==='dcc/'||lang==='ru'?lang:'en';
+      a.href=a.dataset.base+'#lang='+target;
+      if(target!==lang)a.querySelector('.go span').textContent=labels[lang][4];
+    });
+    filter();
     renderUpd();
   }
   function renderUpd(){
     $$('[data-upd]').forEach(function(n){
       var v=versions[n.getAttribute('data-upd')], t=v&&v.updated;
-      n.textContent=/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(t||'')?(lang==='en'?'Updated: ':'Обновлено: ')+t.slice(0,10)+' '+t.slice(11,16)+' GMT':'';
+      n.textContent=/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(t||'')?labels[lang][3]+t.slice(0,10)+' '+t.slice(11,16)+' GMT':'';
     });
   }
   function setView(v){
@@ -219,12 +235,18 @@ footer .wrap{padding:16px 0;display:flex;flex-wrap:wrap;gap:6px 24px;justify-con
     empty.style.display=shown?'none':'block';
   }
 
-  $('#lRu').onclick=function(){setLang('ru')}; $('#lEn').onclick=function(){setLang('en')};
+  $$('[data-lang]').forEach(function(n){n.onclick=function(){
+    setLang(n.dataset.lang);
+    if(location.hash.includes('lang='))location.replace('#lang='+lang);
+  }});
   $('#vGrid').onclick=function(){setView('grid')}; $('#vList').onclick=function(){setView('list')};
   q.addEventListener('input',filter);
 
-  var hashLang=/[#&]lang=(ru|en)/.exec(location.hash);
-  setLang(hashLang?hashLang[1]:(get('mqb_home_lang')||((navigator.language||'ru').slice(0,2)==='ru'?'ru':'en')));
+  function fromUrl(){
+    setLang(new URLSearchParams(location.hash.slice(1)).get('lang')||get('mqb_home_lang')||'de');
+  }
+  fromUrl();
+  window.addEventListener('hashchange',fromUrl);
   setView(get('mqb_home_view')||'grid');
   fetch('versions.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).then(function(j){versions=j||{};renderUpd()}).catch(function(){});
 })();

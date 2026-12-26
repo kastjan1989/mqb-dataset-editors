@@ -33,6 +33,26 @@ def fail(msg):
     errors.append(msg)
 
 
+def check_dcc_languages():
+    html = (ROOT / "dcc/index.html").read_text(encoding="utf-8")
+    decoder = json.JSONDecoder()
+    translations = {}
+    for language in ("ENGLISH", "GERMAN", "BULGARIAN"):
+        marker = f"const DCC_{language}="
+        if marker not in html:
+            fail(f"Missing {marker}")
+            return
+        translations[language], _ = decoder.raw_decode(html, html.index(marker) + len(marker))
+
+    keys = translations["ENGLISH"].keys()
+    for language, phrases in translations.items():
+        if phrases.keys() != keys:
+            fail(f"DCC {language} keys differ by {len(phrases.keys() ^ keys)} entries")
+        for key, text in phrases.items():
+            if not text.strip() or text.count("#") != key.count("#"):
+                fail(f"DCC {language} empty text or mismatched placeholders for {key!r}")
+
+
 def main():
     cfg = json.loads((ROOT / "projects.json").read_text(encoding="utf-8"))
     projects = cfg["projects"]
@@ -45,6 +65,10 @@ def main():
         if not idx.is_file():
             fail(f"проект {p['id']}: нет {p['path']}/index.html")
 
+    if errors:
+        return report()
+
+    check_dcc_languages()
     if errors:
         return report()
 
